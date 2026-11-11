@@ -38,9 +38,9 @@ const PaymentPlan = () => {
   const approval = [
     {
       icon: <FiPhone />,
-      name: "C.Spencer",
-      number: "+234 806 343 0037",
-      link: "https://wa.me/2348063430037",
+      name: "Linda Akosile",
+      number: "+234 802 054 4201",
+      link: "https://wa.me/2348020544201",
     },
     {
       icon: <FiMessageCircle />,

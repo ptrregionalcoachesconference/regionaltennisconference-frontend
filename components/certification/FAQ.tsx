@@ -25,6 +25,10 @@ const FAQ = () => {
       title: "What are the activities that would be done?",
       res: "Intensive multi-day programs covering theory, practical application, and hands-on coaching techniques with real-time feedback.",
     },
+    {
+      title: "What language will the sessions be conducted in?",
+      res: "All sessions will be conducted in English, with some content available in French.",
+    },
   ];
   return (
     <section className="py-20">

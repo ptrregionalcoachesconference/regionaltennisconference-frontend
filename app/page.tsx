@@ -24,12 +24,12 @@ export default function Page() {
   const details = [
     {
       icon: <FaCalendarDays />,
-      detail: "APRIL",
+      detail: "APRIL 15th - 17th",
       detail2: "2027",
     },
     {
       icon: <FaLocationDot />,
-      detail: "LAGOS",
+      detail: "LAGOS COUNTRY CLUB, IKEJA",
       detail2: "NIGERIA",
     },
     // {

@@ -246,6 +246,7 @@ const Pricing = () => {
           <p className="font-semibold text-lg text-gray-500">
             Lock in your early bird rate and save on certification courses
           </p>
+          <p className="font-semibold text-lg text-gray-500">Runtime: April 11th - 14th, 2027</p>
         </div>
 
         {loading && (

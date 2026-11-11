@@ -33,7 +33,7 @@ const convener: Person = {
   role: "Convener",
   title: "Professional Tennis Coach & Consultant",
   bio: "Founder of Aces Tennis Academy with over 26 years in the tennis teaching profession. Recognized all over the world for his innovative teaching method. Has produced multiple champions dispersed across globes.",
-  image: "/abel.jpg",
+  image: "/Abel-1.jpg",
   specialties: [
     "Player Development",
     "Tactical Analysis",

@@ -10,7 +10,7 @@ export default function OrganizerCard({ person }: { person: Person }) {
           src={person.image}
           alt={person.name}
           fill
-          className="object-cover group-hover:scale-105 transition duration-500"
+          className="object-cover object-top origin-top group-hover:scale-105 transition duration-500"
         />
       </div>
       <div className="space-y-3">

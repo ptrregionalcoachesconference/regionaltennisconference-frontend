@@ -1,5 +1,6 @@
 import type { Person } from "@/data/editions";
 import OrganizerCard from "@/components/archive/OrganizerCard";
+import Reveal from "@/components/Reveal";
 
 // Lays out organizers centered: 1-2 people sit two per row,
 // 3 or more sit three per row on wide screens.
@@ -11,10 +12,14 @@ export default function OrganizerGrid({ organizers }: { organizers: Person[] }) 
 
   return (
     <div className="flex flex-wrap justify-center gap-12">
-      {organizers.map((person) => (
-        <div key={person.name} className={`w-full ${width} max-w-md`}>
+      {organizers.map((person, i) => (
+        <Reveal
+          key={person.name}
+          delay={i * 120}
+          className={`w-full ${width} max-w-md`}
+        >
           <OrganizerCard person={person} />
-        </div>
+        </Reveal>
       ))}
     </div>
   );

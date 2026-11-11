@@ -7,6 +7,10 @@ import ArchiveHero from "@/components/archive/ArchiveHero";
 import YearSwitcher from "@/components/archive/YearSwitcher";
 import PersonCard from "@/components/archive/PersonCard";
 import OrganizerGrid from "@/components/archive/OrganizerGrid";
+import Reveal from "@/components/Reveal";
+// import CountUp from "@/components/CountUp";
+// import CountUp from "@/components/CountUp";
+import CountUp from "@/components/Countup"
 import { Button } from "@/components/ui/button";
 
 type Params = { params: Promise<{ year: string }> };
@@ -46,24 +50,32 @@ export default async function EditionPage({ params }: Params) {
 
         {edition.stats.length > 0 && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {edition.stats.map((s) => (
-              <div key={s.label} className="text-center bg-gray-200 border border-gray-400 rounded-xl p-6">
-                <p className="text-4xl font-bold text-[#40A700]">{s.value}</p>
-                <p className="text-sm font-semibold mt-1">{s.label}</p>
-              </div>
+            {edition.stats.map((s, i) => (
+              <Reveal key={s.label} delay={i * 100} className="h-full">
+                <div className="h-full text-center bg-gray-200 border border-gray-400 rounded-xl p-6">
+                  <p className="text-4xl font-bold text-[#40A700]">
+                    <CountUp value={s.value} />
+                  </p>
+                  <p className="text-sm font-semibold mt-1">{s.label}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         )}
 
         {edition.highlights.length > 0 && (
           <section>
-            <h2 className={sectionTitle}>Highlights</h2>
+            <Reveal>
+              <h2 className={sectionTitle}>Highlights</h2>
+            </Reveal>
             <ul className="max-w-2xl mx-auto space-y-3">
-              {edition.highlights.map((h) => (
-                <li key={h} className="flex gap-3 items-start">
-                  <span className="mt-2 h-2 w-2 rounded-full bg-[#40A700] shrink-0" />
-                  <span>{h}</span>
-                </li>
+              {edition.highlights.map((h, i) => (
+                <Reveal key={h} delay={i * 100}>
+                  <li className="flex gap-3 items-start">
+                    <span className="mt-2 h-2 w-2 rounded-full bg-[#40A700] shrink-0" />
+                    <span>{h}</span>
+                  </li>
+                </Reveal>
               ))}
             </ul>
           </section>
@@ -71,17 +83,23 @@ export default async function EditionPage({ params }: Params) {
 
         {edition.organizers.length > 0 && (
           <section>
-            <h2 className={sectionTitle}>Meet the Organizers</h2>
+            <Reveal>
+              <h2 className={sectionTitle}>Meet the Organizers</h2>
+            </Reveal>
             <OrganizerGrid organizers={edition.organizers} />
           </section>
         )}
 
         {edition.speakers.length > 0 && (
           <section>
-            <h2 className={sectionTitle}>Speakers</h2>
+            <Reveal>
+              <h2 className={sectionTitle}>Speakers</h2>
+            </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {edition.speakers.map((s) => (
-                <PersonCard key={s.name} person={s} />
+              {edition.speakers.map((s, i) => (
+                <Reveal key={s.name} delay={(i % 4) * 100} className="h-full">
+                  <PersonCard person={s} />
+                </Reveal>
               ))}
             </div>
           </section>
@@ -89,32 +107,37 @@ export default async function EditionPage({ params }: Params) {
 
         {edition.videoUrl && (
           <section>
-            <h2 className={sectionTitle}>Watch the recap</h2>
-            <div className="aspect-video max-w-4xl mx-auto rounded-xl overflow-hidden border border-gray-400">
-              <iframe
-                src={edition.videoUrl}
-                title={`${edition.year} conference recap`}
-                className="w-full h-full"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+            <Reveal>
+              <h2 className={sectionTitle}>Watch the recap</h2>
+              <div className="aspect-video max-w-4xl mx-auto rounded-xl overflow-hidden border border-gray-400">
+                <iframe
+                  src={edition.videoUrl}
+                  title={`${edition.year} conference recap`}
+                  className="w-full h-full"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </Reveal>
           </section>
         )}
 
         {edition.gallery.length > 0 && (
           <section>
-            <h2 className={sectionTitle}>Photos</h2>
+            <Reveal>
+              <h2 className={sectionTitle}>Photos</h2>
+            </Reveal>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {edition.gallery.map((img) => (
-                <Image
-                  key={img.src}
-                  src={img.src}
-                  alt={img.alt}
-                  width={600}
-                  height={400}
-                  className="rounded-lg object-cover w-full h-64"
-                />
+              {edition.gallery.map((img, i) => (
+                <Reveal key={img.src} delay={(i % 3) * 100}>
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    width={600}
+                    height={400}
+                    className="rounded-lg object-cover w-full h-64"
+                  />
+                </Reveal>
               ))}
             </div>
           </section>
@@ -122,13 +145,17 @@ export default async function EditionPage({ params }: Params) {
 
         {edition.testimonials.length > 0 && (
           <section>
-            <h2 className={sectionTitle}>What attendees said</h2>
+            <Reveal>
+              <h2 className={sectionTitle}>What attendees said</h2>
+            </Reveal>
             <div className="grid md:grid-cols-2 gap-6">
-              {edition.testimonials.map((t) => (
-                <figure key={t.author} className="bg-gray-200 border border-gray-400 rounded-xl p-8">
-                  <blockquote className="text-lg">{t.quote}</blockquote>
-                  <figcaption className="mt-4 font-semibold text-[#40A700]">{t.author}</figcaption>
-                </figure>
+              {edition.testimonials.map((t, i) => (
+                <Reveal key={t.author} delay={i * 100} className="h-full">
+                  <figure className="h-full bg-gray-200 border border-gray-400 rounded-xl p-8">
+                    <blockquote className="text-lg">{t.quote}</blockquote>
+                    <figcaption className="mt-4 font-semibold text-[#40A700]">{t.author}</figcaption>
+                  </figure>
+                </Reveal>
               ))}
             </div>
           </section>
@@ -147,13 +174,13 @@ export default async function EditionPage({ params }: Params) {
           ) : <span />}
         </nav>
 
-        <div className="text-center">
+        <Reveal className="text-center">
           <Link href="/register">
             <Button className="bg-[#40A700] hover:bg-[#357A00] text-white font-bold px-8">
               Register for the next conference
             </Button>
           </Link>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

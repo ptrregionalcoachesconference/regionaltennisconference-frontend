@@ -51,8 +51,7 @@ const Modal = ({ isOpen, onClose, onOpen }: ModalProps) => {
           </span>
           <h3 className="text-lg font-bold">2027 REGISTRATION FEE</h3>
           <p className="mt-3 mb-5 text-lg text-gray-600">
-            Registration fees and payment details for the 2027 conference will
-            be announced shortly. Stay tuned!
+            Registration fees and payment details for the 2027 conference is now opened. Proceed to register page and register now!
           </p>
           <div>
             <Button

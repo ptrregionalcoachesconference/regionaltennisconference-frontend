@@ -14,7 +14,7 @@ const Expectation = () => {
       icon: <BsTrophy className="w-6 h-6 text-white" />,
       name: "World-Class Presentations",
       description:
-        "Engaging talks by renowned tennis coaches and industry experts.",
+        "Engaging talks by renowned tennis coaches and industry experts. All presentations will be bilingual (English and French).",
     },
     {
       icon: <GiTennisBall className="w-6 h-6 text-white" />,
@@ -136,7 +136,7 @@ const Expectation = () => {
                     <span className="text-white text-3xl">{item.icon}</span>
                   </div>
                   <p className="font-bold text-lg mb-2">{item.name}</p>
-                  <p className="text-sm text-gray-600 line-clamp-3">
+                  <p className="text-sm text-gray-600 line-clamp-none">
                     {item.description}
                   </p>
                 </CardContent>

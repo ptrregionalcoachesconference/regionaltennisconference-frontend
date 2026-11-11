@@ -38,14 +38,14 @@ const Details = () => {
       icon: <HiOutlineLocationMarker size={30} />,
       title: "Venue Location",
       text: "Where the magic happens",
-      content: "Anticipate: Coming Soon.",
+      content: "Lagos Country Club, Ikeja, Nigeria",
       color: "from-amber-500/10 to-amber-500/5",
     },
     {
       icon: <FaRegClock size={30} />,
       title: "Conference Runtime",
       text: "When we're available",
-      content: "April 2027.",
+      content: "April 15th - 17th 2027.",
       color: "from-red-500/10 to-red-500/5",
     },
     {
@@ -54,7 +54,7 @@ const Details = () => {
       text: "Stay connected on social media",
       content: ["IG:ptr_artcc", "FB:ptr_artcc", "Tiktok:ptr_artcc"],
       link: [
-        "https://www.instagram.com/ptr_artcc?igsh=cnRwdzd6bHBvZGNr",
+        "https://www.instagram.com/ptr.artcc?cplk=MXJqcGRrMnY3OXdxYQ%3D%3D",
         "https://www.facebook.com/share/1CrbRy5v2e/?mibextid=wwXIfr",
         "https://www.tiktok.com/@ptr_artcc?_r=1&_t=ZS-91EeDhrloIi",
       ],

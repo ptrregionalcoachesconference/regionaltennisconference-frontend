@@ -1,46 +1,46 @@
-import Link from "next/link";
-import Hero from "@/components/register/Hero";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+// import Link from "next/link";
+// import Hero from "@/components/register/Hero";
+// import { Card, CardContent } from "@/components/ui/card";
+// import { Button } from "@/components/ui/button";
 
-const Page = () => {
-  return (
-    <div className="min-h-screen w-full overflow-x-hidden relative">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#71E529]/10 to-[#40A700]/5 -z-10" />
-      <Hero />
+// const Page = () => {
+//   return (
+//     <div className="min-h-screen w-full overflow-x-hidden relative">
+//       <div className="absolute inset-0 bg-gradient-to-br from-[#71E529]/10 to-[#40A700]/5 -z-10" />
+//       <Hero />
 
-      <div className="w-full flex items-center justify-center px-4 md:px-8 py-16 md:py-24">
-        <Card className="w-full max-w-xl text-center">
-          <CardContent className="py-12 px-6 sm:px-10 space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-semibold">
-              Registration is coming soon
-            </h2>
-            <p className="text-gray-600 text-base">
-              We&apos;re getting things ready. Registration will open shortly,
-              so check back in a little while.
-            </p>
-            <Button
-              asChild
-              className="bg-[#40A700] hover:bg-[#71E529] hover:text-black"
-            >
-              <Link href="/">Back to home</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-};
+//       <div className="w-full flex items-center justify-center px-4 md:px-8 py-16 md:py-24">
+//         <Card className="w-full max-w-xl text-center">
+//           <CardContent className="py-12 px-6 sm:px-10 space-y-5">
+//             <h2 className="text-2xl sm:text-3xl font-semibold">
+//               Registration is coming soon
+//             </h2>
+//             <p className="text-gray-600 text-base">
+//               We&apos;re getting things ready. Registration will open shortly,
+//               so check back in a little while.
+//             </p>
+//             <Button
+//               asChild
+//               className="bg-[#40A700] hover:bg-[#71E529] hover:text-black"
+//             >
+//               <Link href="/">Back to home</Link>
+//             </Button>
+//           </CardContent>
+//         </Card>
+//       </div>
+//     </div>
+//   );
+// };
 
-export default Page;
+// export default Page;
 
-/* ============================================================================
-   ORIGINAL REGISTRATION PAGE (commented out until launch)
+//  ============================================================================
+//    ORIGINAL REGISTRATION PAGE (commented out until launch)
 
-   To restore: delete the "Coming Soon" component above, then uncomment
-   everything below (including the "use client" line, which must be the very
-   first line of the file).
-   ============================================================================
+//    To restore: delete the "Coming Soon" component above, then uncomment
+//    everything below (including the "use client" line, which must be the very
+//    first line of the file).
+//    ============================================================================
 
 "use client";
 
@@ -442,4 +442,4 @@ const Page = () => {
 };
 export default Page;
 
-============================================================================ */
+// ============================================================================ 

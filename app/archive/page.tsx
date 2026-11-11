@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pastEditions } from "@/data/editions";
 import ArchiveHero from "@/components/archive/ArchiveHero";
 import EditionCard from "@/components/archive/EditionCard";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Conference Archive | PTR Regional Coaches Conference",
@@ -23,8 +24,10 @@ export default function ArchivePage() {
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {pastEditions.map((e) => (
-              <EditionCard key={e.year} edition={e} />
+            {pastEditions.map((e, i) => (
+              <Reveal key={e.year} delay={(i % 3) * 100} className="h-full">
+                <EditionCard edition={e} />
+              </Reveal>
             ))}
           </div>
         )}

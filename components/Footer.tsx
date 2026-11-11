@@ -28,7 +28,7 @@ const Footer = () => {
       path: "https://wa.me/8023200196",
     },
     {
-      name: "Location: Lagos, Nigeria",
+      name: "Location: Lagos Country Club, Ikeja, Nigeria",
     },
   ];
   const socialMedia = [
@@ -42,7 +42,7 @@ const Footer = () => {
     },
     {
       name: "Instagram",
-      path: "https://www.instagram.com/ptr_artcc?igsh=cnRwdzd6bHBvZGNr ",
+      path: "https://www.instagram.com/ptr.artcc?cplk=MXJqcGRrMnY3OXdxYQ%3D%3D ",
     },
   ];
   return (

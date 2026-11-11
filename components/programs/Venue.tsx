@@ -22,7 +22,7 @@ const Venue = () => {
           <div>
             <div className="space-y-6">
               <div className="border border-gray-500 bg-gray-300 p-6 rounded-xl">
-                <h3 className="mb-3">Location: To be Communicated.</h3>
+                <h3 className="mb-3">Lagos Country Club, Ikeja, Nigeria</h3>
                 <p className="font-bold mb-2">
                   Phone:{" "}
                   <span className="font-light text-sm">

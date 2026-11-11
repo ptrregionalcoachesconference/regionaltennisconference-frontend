@@ -7,7 +7,7 @@ export default function EditionCard({ edition }: { edition: Edition }) {
   return (
     <Link
       href={`/archive/${edition.year}`}
-      className="group flex flex-col border border-gray-400 bg-gray-200 rounded-xl overflow-hidden hover:border-[#40A700] hover:shadow-lg transition-all focus-visible:outline-2 focus-visible:outline-[#40A700]"
+      className="group flex flex-col h-full border border-gray-400 bg-gray-200 rounded-xl overflow-hidden hover:border-[#40A700] hover:shadow-lg transition-all focus-visible:outline-2 focus-visible:outline-[#40A700]"
     >
       {cover ? (
         <Image
