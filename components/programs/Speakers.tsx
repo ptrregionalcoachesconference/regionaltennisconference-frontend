@@ -2,143 +2,26 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { upcomingEdition } from "@/data/editions";
 const Speakers = () => {
   const [expandedSpeaker, setExpandedSpeaker] = useState<number | null>(null);
   const [hoveredSpeaker, setHoveredSpeaker] = useState<number | null>(null);
   const isCardHovered = (speakerId: number, hoveredId: number | null) =>
     hoveredId === speakerId;
-  const speakers = [
-    
-    {
-      id: 1,
-      name: "Pfungwa Mahefu",
-      title: "Founder & President, CATE",
-      image: "/pfungwa.jpg",
-      bio: "Former Zimbabwe Davis Cup player and coach, founder of The Children's Academy of Tennis Excellence (CATE).",
-      details:
-        "Pfungwa Mahefu is a former Zimbabwe Davis Cup player and has coached ATP player Tankayi. He is the founder and president of The Children's Academy of Tennis Excellence (CATE), where he focuses on developing young tennis talent and promoting excellence in youth tennis education.",
-      expertise: ["Youth Development", "Player Mentorship", "Tennis Coaching"],
-      sessions: ["Opening Keynote", "Advanced Coaching Techniques Workshop"],
-    },
-     {
-      id: 2,
-      name: "Brian de Villiers",
-      title: "Co-Director, Van Der Meer Tennis Academy",
-      image: "/brian.jpeg",
-      bio: "Renowned high-performance tennis coach and Academy Co-Director at the Van Der Meer Tennis Academy with over 30 years of coaching experience.",
-      details:
-        "Brian de Villiers is a highly respected high-performance tennis coach and Co-Director at the Van Der Meer Tennis Academy in South Carolina. With over three decades of experience, he has developed five WTA top 40 players and is best known for coaching Melanie Oudin from age 9 through her breakthrough 2009 US Open quarterfinal run and her 2011 US Open Mixed Doubles title.",
-      expertise: [
-        "High Performance Coaching",
-        "Junior Player Development",
-        "Technical Instruction",
-      ],
-      sessions: ["Opening Keynote", "Advanced Coaching Techniques Workshop"],
-      undisclosed: false,
-    },
-  {
-      id: 3,
-      name: "Mark Tennant",
-      title: "Director and Owner, Coach Central",
-      image: "/mark.jpeg",
-      bio: "UK-based LTA Level 5 coach, educator, and mentor with extensive experience in global tennis coach development.",
-      details:
-         "Mark Tennant is the Director and Owner of Coach Central and a certified LTA Level 5 coach, Coach Education Tutor and Assessor. He has worked with the LTA and ITF, playing a key role in launching the ITF Tennis Play and Stay global campaign, and has spoken at ITF Worldwide Coaches Workshops and Regional Conferences.",
-      expertise: [
-        "Coach Education & Tutoring",
-        "Transformational Coaching",
-        "ITF Play and Stay Methodology",
-      ],
-      sessions: [],
-      undisclosed: false,
-    },
-    
-    {
-      id: 4,
-      name: "Abdul Idi",
-      title: "USPTA Elite Professional Tennis Coach",
-      image: "/abdul.jpeg",
-      bio: "Former Nigerian junior tennis champion and US-based tennis coach dedicated to player development and mentorship.",
-      details:
-        "Abdul Idi is a former Nigerian junior tennis champion and 1985 National Sports Festival winner who earned a tennis scholarship to Livingstone College in the US. Now a USPTA Elite Professional coach, he develops player pathways and mentors Nigerian athletes seeking tennis scholarships in America.",
-      expertise: [
-        "Player Development Pathways",
-        "Scholarship Mentorship",
-        "High Performance Training",
-      ],
-      sessions: ["Opening Keynote", "Advanced Coaching Techniques Workshop"],
-    },
-    {
-      id: 5,
-      name: "Benson Ishicheli",
-      title: "Non-Playing Captain, Nigeria Davis Cup Team",
-      image: "/Benson.jpg",
-      bio: "Nigerian tennis coach and national team leader focused on developing grassroots and elite junior talent.",
-      details:
-        "Benson Ishicheli is a respected Nigerian tennis coach and the non-playing captain of the Nigeria Davis Cup team. He plays a key role in identifying, nurturing, and preparing young athletes for national and international competition, with a strong focus on grassroots development and future talent pathways.",
-      expertise: [
-        "Talent Identification",
-        "Player Development",
-        "High Performance Coaching",
-      ],
-      sessions: ["Opening Keynote", "Advanced Coaching Techniques Workshop"],
-      undisclosed: false,
-    },
-    {
-      id: 6,
-      name: "Coach Rotimi Akinloye",
-      title: "Former Nigerian Tennis Director",
-      image: "/Rotimi.jpg",
-      bio: "Ex-national and Davis Cup player with over 40 years of coaching experience and leadership in Nigerian tennis development.",
-      details:
-        "Rotimi Akinloye is a highly respected Nigerian tennis coach who has served as Technical Director for the Nigeria Tennis Federation and Aurum Tennis Academy. A former national team and Davis Cup player, he has dedicated over 40 years to coaching, player development, and tennis education, actively contributing to national team preparations and grassroots talent development.",
-      expertise: [
-        "Coaching Education",
-        "Player Development",
-        "National Team Leadership",
-      ],
-      sessions: ["Opening Keynote", "Advanced Coaching Techniques Workshop"],
-      // undisclosed: true,
-    },
-    {
-      id: 7,
-      name: "Shina Atilola",
-      title: "Director, Premium Trust Bank",
-      image: "/Shina.jpg",
-      bio: "Senior banking executive with 24+ years' experience in business development and strategy across leading financial institutions.",
-      details:
-        "Shina Atilola is a seasoned business development and strategy expert with over 24 years of experience in top financial institutions. His background spans marketing, branding, and auditing, and he has been invited to speak at multiple industry events, sharing insights on growth, leadership, and corporate strategy.",
-      expertise: ["Business Strategy", "Marketing", "Leadership"],
-      sessions: ["Opening Keynote", "Advanced Coaching Techniques Workshop"],
-      undisclosed: false,
-    },
-   
-    {
-      id: 8,
-      name: "Frank Termena",
-      title: "Head Coach, Nigeria Wheelchair Tennis Team",
-      image: "/frank.jpeg",
-      bio: "ITF-certified tennis coach and Head Coach of the Nigeria Wheelchair Tennis Team with extensive international experience.",
-      details:
-        "Frank Termena is the Head Coach of the Nigeria Wheelchair Tennis Team and an ITF certified coach. He has led Team Nigeria through multiple international competitions including Paralympic appearances, and serves as an ITF Regional Development Instructor for West and Central Africa, advancing wheelchair tennis and coaching education across the region.",
-      expertise: [
-        "Wheelchair Tennis Coaching",
-        "High Performance Team Leadership",
-        "Coach Education & Development",
-      ],
-      sessions: [
-        "Wheelchair Tennis Development & Inclusion",
-        "High Performance Coaching in Adaptive Tennis",
-      ],
-    },
-  
-  ];
+  const speakers = (upcomingEdition?.speakers ?? []).map((s, i) => ({
+    ...s,
+    id: i + 1,
+    title: s.role,
+    details: s.details ?? s.bio ?? "",
+    expertise: s.specialties ?? [],
+    sessions: s.sessions ?? [],
+  }));
   return (
     <div className="py-20" id="speakers">
       <div className="px-6 mx-auto max-w-7xl">
         <div className="text-center space-y-6">
           <h1 className="text-3xl md:text-5xl text-black italic">
-            Featured Speakers 2026
+            Featured Speakers {upcomingEdition?.year}
           </h1>
           <p className="text-base sm:text-sm md:text-lg">
             Discover our world-class speakers and their expertise
@@ -150,7 +33,7 @@ const Speakers = () => {
           {speakers.map((speaker) => (
             <div key={speaker.id} className="h-fit ">
               <div
-                className={`relative border rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-500 ease-out curosr-pointer ${
+                className={`relative border rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-500 ease-out cursor-pointer ${
                   isCardHovered(speaker.id, hoveredSpeaker)
                     ? "border-[#40A700] shadow-2xl shadow-[#40A700]/20 -translate-y-2"
                     : "border-border"
@@ -284,6 +167,7 @@ const Speakers = () => {
                         ))}
                       </div>
                     </div>
+                    {speaker.sessions.length > 0 && (
                     <div>
                       <p className="text-lg font-semibold">Sessions</p>
                       <ul className="space-y-1">
@@ -306,6 +190,7 @@ const Speakers = () => {
                         ))}
                       </ul>
                     </div>
+                    )}
                   </div>
                 </div>
               </div>
