@@ -53,8 +53,13 @@ const henry: Person = {
   name: "Henry Shedrack",
   role: "Host",
   image: "/Coach Henry.jpg",
-  // title: "...",
-  // bio: "...",
+  title: "PTR and ITF-Certified Tennis Coach",
+  bio: "Founder of Henry Shedrack Tennis Academy and former National Junior Champion with over 20 years of teaching experience. Passionate about developing young tennis players.",
+  specialties: [
+    "JuniorPlayer Development",
+    "Competitive Tennis",
+    "Professional Tennis Coaching",
+  ],
 };
 
 const linda: Person = {
@@ -250,9 +255,9 @@ export const editions: Edition[] = [
     summary:
       "Coaches from across the region came together for workshops, certification and a lot of time on court.",
     stats: [
-      { label: "Attendees", value: "50+" },
-      { label: "Coaches certified", value: "50" },
-      { label: "Workshops", value: "6" },
+      { label: "Attendees", value: "36" },
+      { label: "Coaches certified", value: "20" },
+      { label: "Workshops", value: "2" },
       { label: "Speakers", value: "8" },
     ],
     highlights: [
